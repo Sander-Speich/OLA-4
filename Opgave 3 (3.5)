@@ -62,8 +62,8 @@ while (condition) {
         if (ncol(trackdf) == 10) {
           colnames(trackdf)=colnv
           dcrs=diff(trackdf$crs)
-          dcrs=(dcrs + 180) %% 360 - 180
-          vend=cumsum(dcrs)
+          dcrs=(dcrs + 180) %% 360 - 180 
+          vend=c(0, cumsum(dcrs)) #så første drejning medregnes i den kumulative drejning.
           drej=max(vend, na.rm=TRUE) - min(vend, na.rm=TRUE)
           if (drej >= 360) {
             mistaenkte=c(mistaenkte, ic)
