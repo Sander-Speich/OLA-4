@@ -589,7 +589,7 @@ for (f in fl) {
   
   dcrs=diff(df$crs)
   dcrs=(dcrs + 180) %% 360 - 180
-  vend=cumsum(dcrs)
+  vend=c(0, cumsum(dcrs)) #så første drejning medtages i kumulative drejning
   drejv=c(drejv, max(vend, na.rm=TRUE) - min(vend, na.rm=TRUE))
 }
 
